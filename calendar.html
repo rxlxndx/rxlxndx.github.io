@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#667eea">
+  <title>Calendario - Mi PWA</title>
+  
+  <!-- Estilos App Shell -->
+  <link rel="stylesheet" href="/style.css">
+  
+  <!-- FullCalendar CSS (Caché Dinámica) -->
+  <style>
+    /* Estilos básicos para FullCalendar */
+    #calendar {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navegación -->
+  <nav>
+    <ul>
+      <li><a href="/index.html">🏠 Home</a></li>
+      <li><a href="/calendar.html">📅 Calendario</a></li>
+      <li><a href="/form.html">📝 Formulario</a></li>
+      <li><a href="/about.html">ℹ️ Acerca de</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido Principal -->
+  <div class="container">
+    <h1>📅 Calendario de Eventos</h1>
+    
+    <p>
+      Este calendario utiliza <strong>FullCalendar</strong>, cargado con la estrategia 
+      <em>Cache First, Network Fallback</em>. La primera vez se descarga de la red, 
+      las siguientes veces se carga desde caché.
+    </p>
+
+    <div class="pwa-badge">
+      📦 FullCalendar servido desde Caché Dinámica
+    </div>
+
+    <!-- Calendario -->
+    <div id="calendar"></div>
+  </div>
+
+  <!-- FullCalendar JS (Caché Dinámica) -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  
+  <!-- Inicializar Calendario -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'es',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: [
+          {
+            title: 'Práctica de PWA',
+            start: '2025-10-15',
+            color: '#667eea'
+          },
+          {
+            title: 'Entrega de Proyecto',
+            start: '2025-10-20',
+            end: '2025-10-21',
+            color: '#764ba2'
+          },
+          {
+            title: 'Examen Final',
+            start: '2025-10-25',
+            color: '#f093fb'
+          }
+        ],
+        eventClick: function(info) {
+          alert('Evento: ' + info.event.title + '\nFecha: ' + info.event.start.toLocaleDateString());
+        }
+      });
+      
+      calendar.render();
+    });
+  </script>
+
+  <!-- Registrar Service Worker -->
+  <script src="/register.js"></script>
+</body>
+</html>

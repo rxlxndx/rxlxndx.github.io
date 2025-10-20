@@ -1,0 +1,342 @@
+/* Estilos generales del App Shell - Tema Oscuro Minimalista */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Navegación */
+nav {
+  background: #161616;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #a0a0a0;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  background: #161616;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+}
+
+/* Encabezados */
+h1 {
+  color: #ffffff;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  color: #e0e0e0;
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  color: #d0d0d0;
+  font-size: 1.2rem;
+  margin: 1.5rem 0 0.8rem;
+  font-weight: 500;
+}
+
+p {
+  color: #a0a0a0;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+strong {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+/* Badge de PWA */
+.pwa-badge {
+  display: inline-block;
+  background: #2a2a2a;
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 1rem;
+  border: 1px solid #3a3a3a;
+}
+
+/* Formularios */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  color: #d0d0d0;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #4a4a4a;
+  background: #1a1a1a;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #606060;
+}
+
+button {
+  background: #ffffff;
+  color: #0a0a0a;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Calendario */
+#calendar {
+  margin-top: 2rem;
+  background: #0a0a0a;
+  padding: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid #2a2a2a;
+}
+
+/* Estilos personalizados para FullCalendar (tema oscuro) */
+.fc {
+  color: #e0e0e0;
+}
+
+.fc .fc-toolbar {
+  margin-bottom: 1.5rem;
+}
+
+.fc .fc-toolbar-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.fc .fc-button {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a3a;
+  padding: 0.5rem 1rem;
+  text-transform: capitalize;
+}
+
+.fc .fc-button:hover {
+  background: #3a3a3a;
+  border-color: #4a4a4a;
+}
+
+.fc .fc-button-primary:not(:disabled):active,
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: #4a4a4a;
+  border-color: #5a5a5a;
+}
+
+.fc .fc-button:disabled {
+  opacity: 0.4;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #2a2a2a;
+}
+
+.fc-theme-standard .fc-scrollgrid {
+  border-color: #2a2a2a;
+}
+
+.fc .fc-col-header-cell {
+  background: #161616;
+  color: #a0a0a0;
+  font-weight: 600;
+  padding: 0.75rem;
+}
+
+.fc .fc-daygrid-day {
+  background: #0a0a0a;
+}
+
+.fc .fc-daygrid-day:hover {
+  background: #1a1a1a;
+}
+
+.fc .fc-daygrid-day-number {
+  color: #e0e0e0;
+  padding: 0.5rem;
+}
+
+.fc .fc-day-today {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+  color: #606060;
+}
+
+.fc-event {
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.fc-event-title {
+  font-weight: 500;
+}
+
+.fc-daygrid-event {
+  margin: 0.2rem;
+  border-radius: 4px;
+}
+
+/* Estilos para Select2 (tema oscuro) */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #e0e0e0;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered,
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  color: #e0e0e0;
+}
+
+.select2-dropdown {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+}
+
+.select2-container--default .select2-results__option {
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.select2-container--default .select2-results__option--highlighted {
+  background: #2a2a2a;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  color: #e0e0e0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    padding: 1rem;
+  }
+  
+  nav ul {
+    gap: 0.8rem;
+  }
+  
+  nav a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
